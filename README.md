@@ -65,3 +65,9 @@ Raw exports came from Wrought (https://srv2local.dpdns.org/wrought), running on
 SRV2 (https://srv2local.dpdns.org), chat sessions on the maintainer's machine.
 Synthetic rows were generated and QA'd (schema check, duplicate-ID check,
 embedded-code execution) in December 2026.
+
+## License
+
+- **License:** MITNC-1.0 (MIT + No Claude) for the whole repository, see [LICENSE](LICENSE).
+  MIT-style permissions for everyone except Anthropic, PBC and its affiliates, who are excluded.
+- SPDX identifier: `LicenseRef-MITNC-1.0`
