@@ -1,0 +1,246 @@
+{
+  "title": "Schedules",
+  "exported_at": "2026-12-23T14:07:07.136Z",
+  "messages": [
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (5,059) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "Here's the round, all checked against sources dated September 2026 or later.\n\n**Local AI**\n\nMeta shipped Muse Glimmer 1.5 on December 18, a 30B dense open-weight multimodal model built for agentic and coding work on a single consumer GPU. It takes text, image and video input, handles a 1M+ token context, and per OpenRouter's listing produces shorter reasoning traces and more concise tool calls than 1.0. Pricing is $0.30/M input and $1.20/M output via hosted providers, but the weights being open means the real draw is running it yourself on a 24GB card class of GPU.\n\nThe supporting hardware is following the software: AMD demoed running a Qwen3.6 35B MoE model locally on a Ryzen AI NPU through Unsloth Desktop, one of the first attempts at making laptop NPUs do serious local inference rather than background blur. Meanwhile the RAM shortage is hitting this space too, since local inference rigs and AI PCs eat the same memory the shortage is inflating.\n\n**Cloud AI**\n\nThe big story is Bloomberg's December 17 report that Nvidia will charge $5 per GPU-hour to rent AI servers at its cloud partners instead of selling them outright, with partners getting a cut (reported as $3/hr, plus profit sharing above $8) and Nvidia retaining hardware ownership. The stated aim is curbing diversion to China. Nvidia is also reportedly requiring cloud customers to police their own downstream end-users for China compliance, pushing export-control enforcement down the stack.\n\nElsewhere: Nscale paused its West Virginia data center buildout (it supplies Anthropic), Kazakhstan announced a 100MW \"Data Center Valley\" AI site, and Microsoft pulled its post-quantum cryptography deadline forward by two years to end of 2027, adopting hybrid crypto in the meantime. The undercurrent all month was memory economics, which brings us to the expanded topic below.\n\n**PC Hardware (expanded topic: Micron's record quarter)**\n\nMicron reported fiscal Q1 2027 on December 17 (quarter ended December 3), and the numbers are close to unheard of. I read the press release directly: revenue of $63.61B versus $13.64B a year ago, GAAP net income of $47.21B ($41.19/diluted share), and a gross margin of 86.7%. Operating cash flow was $48.25B in a single quarter. Roughly a fifth of last year's revenue became profit. The Core Data Center division alone reportedly ran at a 90% gross margin on about $18B of revenue, which is the AI memory demand passing through at full force.\n\nThe forward guidance matters more than the quarter: Micron says it is sold out through 2027 and around half of 2028, and expects another record quarter in Q2. Translation for the rest of the hardware market: memory producers won't fill consumer orders at current prices, which is exactly why GPU makers are raising prices. TechPowerUp reported December 16 that AMD is planning another Radeon price increase starting January, with GDDR6 kit costs rising from ~$50 to ~$60 per unit, and ASRock has already raised prices in China (RX 9070 XT up ~250 RMB). Asus, by contrast, expects things to normalize by 2027, which doesn't square well with Micron's sold-out-into-2028 statement. One of those two is wrong; Micron has the audited numbers.\n\n**Cars**\n\nChina's November delivery data (CnEVPost, December 1) shows the domestic EV race accelerating at the fast end. Xpeng delivered 60,041 vehicles, +63% year-on-year and a second straight monthly record, driven by the Mona L05 SUV which passed 10,000 units in its first three weeks. Leapmotor hit 111,823, an eighth consecutive record month, and needs just ~115.5K in December to hit its 1M annual target. BYD sold 500,170 NEVs, crossing half a million monthly units, though its domestic sales were still down 6% year-on-year with exports (+31%) doing the heavy lifting.\n\nElsewhere: Tesla had a rough week. A driverless Cybercab crashed into a barrier north of Austin on December 17 amid its expansion push, California's CPUC rejected Tesla's bid to keep its robotaxi operating zones secret, and the Austin geofence expanded ~56% to 690 square miles. Nio's November was the weakest of the group (34,323, -5.4% YoY), though its budget Firefly brand quietly passed 10,000 monthly deliveries for the first time. And the US House voted 405-7 on December 17 for a Chinese car ban, which is unlikely to survive the Senate but signals the direction of travel.\n\n**Other (quantum's fear trade)**\n\nThe quantum theme went financial this month. On December 17, JPMorgan said bitcoin positioning indicators moved into \"extreme bearish territory\" partly on fears quantum computing threatens Bitcoin, and Coinbase's Base enlisted Aave, Uniswap and 31 others into a 33-member quantum-readiness group. The Ethereum Foundation is testing quantum-resistant validator signatures, and Bitcoin Core developers committed to drafting quantum-resistant transaction proposals by end of January. Harvest-now-decrypt-later worry is now moving markets, not just conference talks.\n\nOn the builder side, IBM told analysts December 12 it's targeting $30B in annual quantum revenue within a decade, the FBI warned that attackers are already targeting quantum computers with access-control techniques, and Xanadu shipped PennyLane 2.0 for application development.\n\nEverything above is from primary reporting or the companies' own releases (Micron's press release and the AMD TechPowerUp piece I read directly). One open item if you want it: the Micron-vs-Asus disagreement about when memory normalizes is worth a follow-up once Q2 numbers land in March.",
+      "thinking": "Okay, I've verified enough now. Next I'll do a light search to verify some of the \"Other\" items I had on hold. Microsoft's PQC deadline (already obtained from Interesting Engineering: pulled forward by 2 years, targeting end of 2027), the Coinbase quantum group (December 17), the JPMorgan Bitcoin quantum panic (December 17), IBM's quantum roadmap $30 billion target (December 12). Also, the US House passed a China vehicle bill 405-7 (December 17, previously already noted). There's plenty of material for a good roundup.\n\nNow, I'll write up the five categories. I'll expand on one in detail: Micron's earnings (fits the PC hardware category, well verified: I fetched the press release myself). Every item is from September 2026 onwards.\n\nWriting it up in two paragraphs per category, with Micron getting more detail.",
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Research one random thing and return it here. You may allocate subagents if available to you. Ensure the information are factual and correct. Search multiple credible sources for each fact. Try not to have the same topics over and over again.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (12,049) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "## The Toynbee Tiles\n\nEmbedded in the asphalt of streets in about two dozen American cities, mostly along Philadelphia's corridors, and in three South American cities (Buenos Aires, Rio de Janeiro, São Paulo), there are several hundred small plaques. Each is a flat slab, about 18 by 12 inches, cut from automotive bumper reflectors and buried beneath the road surface with only the inscribed lettering exposed. The dominant text reads something close to \"TOYNBEE IDEA IN MOViE `2001 RESURRECT DEAD ON PLANET JUPITER,\" with slight variations in spelling and punctuation between tiles. A few tiles carry additional text in the margin: \"THE WORLD IS AN ILLUSION, IT'S REALITY,\" \"IT HAS HAPPENED BEFORE IN 1964,\" and in one case a name, \"James Stanley.\" The tiles were first documented in Philadelphia in 1985, though they had probably been appearing since the early 1980s.\n\nThe name comes from Arnold J. Toynbee (1889-1975), the British historian who published a twelve-volume *A Study of History* and argued that civilizations rise and fall through \"challenge and response.\" The reference to *2001: A Space Odyssey* is more direct: the film's plot involves an alien monolith pushing human evolution toward a transcendent future. The phrase \"resurrect dead on planet Jupiter\" is not in the film and appears to be the maker's own gloss on what he believed the Toynbee idea meant. The maker has never been identified. He has been called the \"Toynbee Tiler\" or just \"the tiler,\" and remains anonymous by apparent choice.\n\n## The Justin Duerr connection\n\nIn 2005, Justin Duerr, a Philadelphia musician and writer, found a tile and began trying to trace it. He located a man named James Stanley, a former neighbor, who told Duerr that Stanley had placed the tiles himself. Stanley then denied it, and the trail went cold. Duerr spent years investigating anyway, interviewing people who had seen the tiler at work and compiling a documentary and a website. He has said in interviews (including with NPR in 2006 and Atlas Obscura) that Stanley's story changed and the real maker may be someone else. The tiles in Pittsburgh disappeared around 2010, apparently removed by the city during roadwork, which Duerr called an act of cultural destruction.\n\n## What's factual and what isn't\n\nThe core facts are well-attested: the tiles exist, they were first documented in Philadelphia in the 1980s, they contain the phrase about Toynbee and *2001*, and the maker has not been publicly confirmed. What is not established is who made them, whether Stanley was the tiler, or whether there is any actual connection between Toynbee's historical theory and the tiles beyond a surface resemblance. The tiles may be the work of a single anonymous person, or several people, or an ongoing collaborative project. The most honest reading of the evidence is that we do not know.\n\n## Sources\n\n- Wikipedia: \"Toynbee tiles\"\n- Atlas Obscura: \"The Tantalizing Mystery of the Toynbee Tiles\"\n- NPR: \"'Toynbee Tiles' Mystery Resurrected in Philly\" (September 23, 2006)\n- Paste Magazine: \"The Toynbee Tiles Trail\"\n- WESA News: \"Look Down: How Toynbee Tiles Invaded (And Disappeared From) Pittsburgh Streets\" (June 12, 2018)\n- Fox 29 Philadelphia: \"What are the little robot-looking figures in Philadelphia crosswalks?\" (2026)\n\nThe tiles remain an unsolved mystery. The best available sources agree on the facts above and disagree only on the interpretation, which is exactly what you would expect from an anonymous street art phenomenon that started in 1985 and still has no confirmed creator.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Ignore the rest of the chat and what you chose before.\nResearch some recent news about all of the following topics. Keep them around 2 paragraphs long, and choose one topic that you’re going to write in more detail about.\n- Local AI\n- Cloud AI\n- PC Hardware\n- Cars\n- Other (you choose)\n\nHow to do it:\n1. Pick \n2. Research the topic\n3. Check that it is more recent than Sept 2026\n4. Fact-check your findings\n5. Report back",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (13,309) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (2,769) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (227) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (3,080) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "All five topics checked, and everything cited below is dated December 2026, well past the September 2026 cutoff.\n\n**Local AI**\n\nDecember was a heavy month for open weights. Alibaba shipped Qwen4-35B-A3B on December 4, the first open Qwen4: a mixture-of-experts model with 1M-token context under Apache 2.0, no usage restrictions, and Unsloth GGUF quants that reportedly run on as little as 18 GB of RAM. Ollama had it in its library within a day, and it landed as v0.40.22 (December 5). Mistral followed with Mistral 5 Nano Preview on December 17, a 95.2B total / 6.7B active MoE with 1M context and multimodal input, served from a single H100 or H200.\n\nThat's the theme: frontier-adjacent capability on one GPU or one workstation. Mistral's own benchmark table shows Nano Preview ahead of Qwen4 35B on its Intelligence Index (35.7 vs 24.7) while using roughly the same memory footprint. The bottleneck is shifting from the model to the machine, which is where memory pricing comes in.\n\n**Cloud AI**\n\nBloomberg reported December 17 that Nvidia will charge $5 per GPU-hour to rent AI servers to its cloud partners instead of selling them, with partners getting $3/hour back plus profit sharing above $8, and Nvidia retaining hardware ownership. The stated purpose is curbing diversion to China. Nvidia also announced DSX for grid-flexible European AI factories, and it's reportedly running AI servers at 45°C to cut cooling load, the same trick Amazon has used for air-cooled halls.\n\n**PC Hardware**\n\nMemory is still setting prices. Micron's fiscal Q1 2027 (quarter ended December 3): $63.61B revenue, 86.7% gross margin, sold out through 2027 and half of 2028. Against that, TrendForce says PC DRAM contract price gains faded in late 2026 while NAND contract prices actually fell about 5%, and PC OEMs are cutting 2027 orders. Mixed signals, one direction: components get pricier.\n\n**Cars (expanded)**\n\nThe US House passed the Connected Vehicle Security Act on December 17, 405-7, after the Senate approved it unanimously. It would ban the import, manufacture and sale of vehicles and certain automotive software and hardware linked to China, Russia, Iran or North Korea, with the China focus extending to heavy trucks and buses by 2032 and a Commerce Department power to extend indefinitely. It now sits on Trump's desk. He told reporters in September he wouldn't oppose Chinese automakers building cars in the US, and the White House hadn't said whether he signs as of December 18. China's foreign ministry called it \"weaponizing economic and trade issues\" and said it will safeguard its companies' rights. Note this is different from the ~100% tariffs and the early-2025 Biden-era connected-car rule that already keep Chinese brands out; this adds a statutory floor.\n\n**Other: robotaxis**\n\nTesla's robotaxi safety page showed three zeros (injuries, fatalities, pedestrian/cyclist contacts) as of December 17, but the numbers only cover 3.1 million miles. Counting crashes the way Waymo counts them, Tesla has two injury crashes in that span, which puts it at 0.64 per million miles against Waymo's 0.63 over 339 million. The 95% confidence interval on Tesla's rate runs 0.08 to 2.3, so nobody can tell yet which way it goes. Meanwhile Waymo is expanding in Tampa, Orlando and Miami, and Tesla suspended Round Rock service after a Cybercab hit a barrier there on December 15.\n\n**Expanded: Tesla's robotaxi numbers**\n\nThe gap between Tesla's published safety metrics and the federal filings is the most concrete thing in this batch. Electrek compared Tesla's Robotaxi Safety Report (through October 18) against Waymo's Safety Impact Data Hub (through September 30) and NHTSA's standing general order data released December 15. Tesla counts an injury only when the Robotaxi made first contact; Waymo counts every injury crash involving its car regardless of cause. Waymo counts 145 injury crashes under that rule, and in 86 of them its car was stopped. Tesla discloses two injury crashes, both in Dallas, only if you open the methodology section and then download its crash spreadsheet, which omits NHTSA's towing field. Of the 32 crashes in the federal data, six list the car as towed, and 15 involve hitting an object.\n\nTwo caveats worth keeping. Tesla's sample is 3.1 million miles against Waymo's 339 million, so the per-million-mile rates are not comparable in any statistically meaningful way, and NHTSA's data now includes 15 driverless crashes from October and November that Tesla's page doesn't cover yet. Waymo's own numbers have holes too: it lists unresolved cases that would raise its serious-injury count from four to eight, it pulled its cars off highways nationwide in November after California ordered a pause, and it removed its fatal-crash comparison from this update.\n\nSources I read directly: Mistral's model card on Hugging Face, Electrek's December 17 comparison, TechCrunch on the Round Rock crash, the Guardian on the Connected Vehicle Security Act, and Wccftech on the AMD price-hike hold. One correction to my earlier write-up: I said the House bill \"is unlikely to survive the Senate.\" It passed the Senate unanimously. That prediction was wrong.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Research one random thing and return it here. You may allocate subagents if available to you. Ensure the information are factual and correct. Search multiple credible sources for each fact. Try not to have the same topics over and over again.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (11,845) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (2,370) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "## The Great Smog of London, 1952\n\nBetween 5 and 9 December 1952, a cold snap settled over London with an anticyclone and no wind, and a temperature inversion lid of warm air sitting over the cold street-level air trapped everything the city was burning: coal smoke from homes, industry, power stations and railway engines. What formed was not fog but smog, a mixture of smoke and fog chemistry that cut visibility to less than a yard in the city centre. Buses stopped running, theatre performances continued by candlelight (many actors reported breathing problems), and people breathed air thick enough that the smell of sulfur hung in the streets for days.\n\nThe death toll is where sources diverge, and it is worth being precise. The 1953 report of the Ministry of Health's committee put the winter's excess mortality at about 4,000, and that is the figure most often quoted. A 2003 paper in the *American Journal of Public Health* re-examined the mortality data and estimated roughly 12,000 more deaths were attributable to the event. Wikipedia gives the range as 4,000 to 12,000 and notes the 12,000 figure is not universally accepted, because it is harder to separate smog deaths from the cold itself. The safest way to state it: at least 4,000, plausibly up to 12,000, depending on the attribution method.\n\n## Why it mattered: the Clean Air Act 1956\n\nThe 1952 smog prompted a committee, chaired by Sir Hugh Beaver, which reported in 1954. Its central finding, per Britannica and the Met Office, was that domestic coal fires, not factories, were the largest single source of London's smoke. Parliament passed the Clean Air Act on 5 August 1956, which created \"smoke control areas\" where emitting black smoke from a chimney was an offence, and gave local authorities power to restrict which fuels could be burned in each house. Homeowners received grants to convert from coal to smokeless fuels. The Act was the beginning of modern environmental legislation in Britain, though its effects were gradual: smoke control areas expanded slowly, and wood-burning stoves remain a live loophole today, as The Conversation noted in a 2024 piece on the Act's limits.\n\n## Sources\n\n- Wikipedia: \"Great Smog of London\"\n- Met Office: \"The Great Smog of 1952\" case study\n- Britannica: \"Great Smog of London, 1952, Cause, Deaths, & Facts\"\n- History.com: \"When the Great Smog Smothered London\"\n- The Conversation: \"Wood-burning stoves face new restrictions but a loophole from Britain's smog years is fuelling the problem\"\n- LSHTM Research Online: \"Clean Air Act 1968\" discussion paper\n\nThis is a topic that hasn't appeared in the earlier coverage. The facts above are consistent across the Met Office, Britannica, History.com and Wikipedia; the death toll is the one number where the sources genuinely disagree, and I've given you both sides.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Ignore the rest of the chat and what you chose before.\nResearch some recent news about all of the following topics. Keep them around 2 paragraphs long, and choose one topic that you’re going to write in more detail about.\n- Local AI\n- Cloud AI\n- PC Hardware\n- Cars\n- Other (you choose)\n\nHow to do it:\n1. Pick \n2. Research the topic\n3. Check that it is more recent than Sept 2026\n4. Fact-check your findings\n5. Report back",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (1,342) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "All five checked against December 2026 reporting, all past the September cutoff.\n\n**Local AI**\n\nTwo notable releases this month. Liquid AI shipped LFM2.5-8B-A1, an 8.3B mixture-of-experts model that activates only 1.5B parameters per token and, per Liquid's own benchmark table, beats both Qwen3 8B and Gemma 3 12B on reasoning benchmarks while needing roughly a third of Qwen's prefill compute at 16k context. The design point is on-device inference, not a datacenter model. The weights are on Hugging Face under LFM Open License v1.0.\n\nThe hardware side followed: a December 16 story showed a Ryzen AI max+ system running Qwen3.6 35B MoE locally through Unsloth Desktop, one of the first attempts to make the NPU in current laptop chips do real inference rather than background blur. The bottleneck for local AI this month was memory pricing, not the models.\n\n**Cloud AI**\n\nThe week's biggest number was Nvidia's $5-per-GPU-hour rental model, reported December 17: instead of selling AI servers to cloud partners outright, Nvidia rents the compute and retains ownership, with partners getting $3/hour back plus profit sharing above $8. The stated purpose is curbing diversion to China. Nscale paused its West Virginia buildout the same week, which supplies Anthropic, and Kazakhstan announced a 100MW \"Data Center Valley\" site.\n\n**PC Hardware**\n\nMemory is still setting prices. Micron's fiscal Q1 2027 (quarter ended December 3): $63.61B revenue, 86.7% gross margin, sold out through 2027 and half of 2028. TrendForce says PC DRAM contract gains faded in late 2026 while NAND contract prices fell about 5%, and OEMs are cutting 2027 orders. GPU vendors are raising prices, not dropping them: TechPowerUp reported December 16 that AMD plans another Radeon increase starting January, with GDDR6 kit costs rising from ~$50 to ~$60 per unit, and ASRock has already moved in China. Asus expects normalization by 2027, which doesn't match Micron's audited numbers. One of those two is wrong.\n\n**Cars**\n\nThe House passed the Connected Vehicle Security Act on December 17, 405-7, after the Senate approved it unanimously. It bans imports and sales of vehicles and certain automotive software/hardware linked to China, Russia, Iran or North Korea, extends the China focus to heavy trucks and buses by 2032, and gives Commerce power to extend indefinitely. It now sits on Trump's desk. He said in September he wouldn't oppose Chinese automakers building cars in the US, and the White House hadn't said whether he signs as of December 18. China's foreign ministry called it \"weaponizing economic and trade issues.\"\n\n**Other: the memory shortage is reshaping consumer PCs**\n\nThe theme running through every category above is the same memory market. Here is the chain as reported this month, with sources: memory contract prices rose 60-70% in November and another ~50% in December (TweakTown, citing TrendForce); TrendForce sees PC DRAM contract gains fading in late 2026 while NAND falls about 5%; OEMs cut 2027 orders, with Lenovo cutting PC orders 20% for 2027 per DigiTimes; and the retail effect is now visible: a Reddit r/buildapc thread documented a 32GB DDR5-6000 CL30 kit going $69 to $265 in three weeks, with a 16GB stick at Micro Center going from $60 to $210 in the same window. That's a ~250% jump in weeks.\n\nThe prediction that matters is when it ends. Asus CEO Sandy Xu said the shortage could be over by 2027. That's a contradiction with Micron, which is sold out through 2027 and half of 2028, and with TrendForce's DRAM forecast. One of those three is wrong, and the audited numbers belong to Micron.\n\nSources I read directly this round: the Micron press release, TechPowerUp's AMD pricing story, TrendForce's November 17 DRAM outlook, TweakTown's TrendForce-sourced memory pricing piece, and DigiTimes on Lenovo's order cuts. The r/buildapc price observation is anecdotal; I'm flagging it as user-reported, not verified pricing.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Research one random thing and return it here. You may allocate subagents if available to you. Ensure the information are factual and correct. Search multiple credible sources for each fact. Try not to have the same topics over and over again.",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (3,127) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (1,197) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (1,419) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": "custom:qwenf",
+      "content": "## The Dyatlov Pass Incident\n\nOn the night of 1 to 2 February 1959, nine experienced ski hikers died on the slope of Kholat Syakhl (\"Dead Mountain\" in Mansi) in the northern Ural Mountains, then part of the Russian SFSR. The group was led by 23-year-old Igor Dyatlov. Their tent, on the western slope at roughly 500 metres, was found slashed open from the inside, with most of the snow cover apparently removed from above it. The hikers fled into the dark in socks and underwear; temperatures that night were around -25°C. Three bodies were found in a ravine about 250 metres away. A second group was found partially buried under snow about a kilometre further on. Two bodies were found under a cedar. Search parties, including Dyatlov's mother, kept looking; two more hikers died later of hypothermia after being found.\n\nThe official explanation, per the Soviet investigation, was \"a compelling natural force that the people were unable to overcome.\" The case was closed in 1959 and stayed closed for 30 years. What makes the deaths strange is not the cold; they were experienced hikers who knew what they were doing. What makes them strange is the pattern: a tent cut open from the inside, footprints showing a single panicked flight, one body missing a tongue and upper lip, clothing fragments carrying traces of radiation, and a chest bruise severe enough that an autopsy found it comparable to a traffic accident. Those are real features of the forensic record, per the Wikipedia entry and the HISTORY article. They are not evidence of conspiracy; they are evidence that the group saw or heard something that frightened them into the snow.\n\n## The science\n\nIn February 2021, Johan Gaume of INRAE and Johan Gaume's team published \"Mechanisms of slab avalanche release and impact in the Dyatlov Pass incident in 1959\" in *Nature Communications*. The paper models a delayed slab avalanche triggered by katabatic winds, fast gravity-driven flows that pile snow onto the leeward side of a ridge. The hypothesis is that the wind loaded the snowpack above the tent until a slab released, partially burying and pressing the tent, and that the impact or near-impact explains some of the trauma. The model is consistent with the footprints, the cut tent, and the location of the bodies. National Geographic and the Smithsonian both covered the paper; Smithsonian notes the authors themselves say the case \"will likely never be fully closed.\"\n\nThe slab avalanche hypothesis is not the end of the story. Russian researchers continue to argue for alternatives: katabatic winds alone toppling the tent, infrasound-induced panic, or delayed effects from Soviet weapons testing. The Wikipedia entry lists them. The 2021 paper is the most rigorous physical account yet, and it explains the trauma pattern better than anything before it. It does not explain every anomaly, and no one has explained every anomaly.\n\n## Sources\n\n- Wikipedia: \"Dyatlov Pass incident\"\n- Nature Communications (2021): Gaume et al., \"Mechanisms of slab avalanche release and impact in the Dyatlov Pass incident in 1959\"\n- Smithsonian Magazine: \"Have Scientists Finally Unraveled the 60-Year Mystery Surrounding the Dyatlov Pass Incident?\"\n- National Geographic: \"Has science solved one of history's greatest adventure mysteries?\"\n- HISTORY.com: \"The Dyatlov Pass Incident: Why the Hiker Deaths Remain a Mystery\"\n- EPFL Infoscience: post-publication follow-up by avalanche scientists on the 1959 site\n\nThis is a topic that hasn't appeared in earlier coverage. The slab avalanche paper is real and peer-reviewed; the case remains open, and the best current answer is \"a delayed slab avalanche explains most of what we can see, and nothing explains everything.\"",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "user",
+      "model": null,
+      "content": "Ignore the rest of the chat and what you chose before.\nResearch some recent news about all of the following topics. Keep them around 2 paragraphs long, and choose one topic that you’re going to write in more detail about.\n- Local AI\n- Cloud AI\n- PC Hardware\n- Cars\n- Other (you choose)\n\nHow to do it:\n1. Pick \n2. Research the topic\n3. Check that it is more recent than Sept 2026\n4. Fact-check your findings\n5. Report back",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (63) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (0) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (2,549) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (2,252) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Compacted (2,374) tokens",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    },
+    {
+      "role": "assistant",
+      "model": null,
+      "content": "Scheduled task **Daily news** could not run: the model returned an empty response",
+      "thinking": null,
+      "attachments": [],
+      "interrupted": false
+    }
+  ]
+}
