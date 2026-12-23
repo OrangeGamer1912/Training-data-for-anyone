@@ -18,7 +18,7 @@ training-data/
 
 | File | What it is |
 |---|---|
-| `synthetic-reasoning.jsonl` | 152 synthetic training rows, one JSON object per line. Schema: `id`, `domain`, `instruction`, `reasoning`, `response`. Domains: quantitative (23), debugging (26), concept (25), factual (30), planning (23), python (21), code (4). Verified: all rows parse, no duplicate IDs, no empty fields. |
+| `synthetic-reasoning.jsonl` | 166 synthetic training rows, one JSON object per line. Schema: `id`, `domain`, `instruction`, `reasoning`, `response`. Domains: factual (32), debugging (29), concept (27), planning (25), quantitative (24), python (24), code (5). Verified: all rows parse, no duplicate IDs, no empty fields, every Python code block compiles. |
 | `Wrought-TUI-CLEANED` | Transcript, 30 messages. Wrought TUI session. |
 | `VISUALS-CLEANED` | Transcript, 220 KB, 20 substantive messages. Widget/visual building session. |
 | `MUSIK-CLEANED` | Transcript, 30 messages. |
