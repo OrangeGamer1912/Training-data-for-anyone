@@ -1,0 +1,72 @@
+# Write me a python guess the number game — cleaned session transcript
+
+Source: Write-me-a-python-guess-the-number-game.json (exported 2026-12-23). All turns preserved; no stubs found in this export.
+
+## [user]
+
+Write me a python guess the number game
+
+## [assistant]
+
+**[model reasoning]**
+
+The game is complete and tested. Let me give the user a clear summary.
+
+Done. I've created a guess the number game at `projects/guess-the-number/guess_the_number.py`.
+
+**What it does:**
+- Picks a random number between 1 and 100
+- Gives "too high" / "too low" hints after each guess
+- Tracks and reports how many attempts it took
+- Loops for multiple rounds until you quit
+
+**Code structure:**
+- `get_int_input()` - safely reads integers, rejects invalid input
+- `get_yes_no_input()` - safely reads y/n responses
+- `play_round()` - one complete round of guessing
+- `main()` - the game loop that repeats rounds
+
+**To run it:**
+```bash
+python3 projects/guess-the-number/guess_the_number.py
+```
+
+The code uses type hints, separates concerns into small functions, and handles bad input gracefully. Want me to add anything like difficulty levels, a best-score tracker, or a limited number of attempts?
+
+## [user]
+
+Difficulty, score tracker and max 20 attempts for easy, 15 for normal, 10 for hard and 2 for impossible difficulties
+
+## [assistant]
+
+**[model reasoning]**
+
+The user asked for difficulty levels, score tracker, and specific attempt limits. I've implemented all of that and tested it. Let me give a clear summary of what was built.
+
+Done. I've updated the game with all the features you asked for.
+
+**Difficulty levels:**
+
+| Difficulty | Max Attempts | Base Score |
+|------------|-------------|------------|
+| Easy       | 20          | 100        |
+| Normal     | 15          | 200        |
+| Hard       | 10          | 300        |
+| Impossible | 2           | 500        |
+
+**Scoring system:**
+- Base score depends on difficulty (higher difficulty = higher base)
+- Bonus of 10 points per unused attempt
+- Best scores are saved to `~/.guess_the_number_scores.json` and shown at startup and after each round
+
+**Example scores:**
+- Easy, guess in 1 attempt: 100 + (20-1)×10 = 290
+- Hard, guess in 5 attempts: 300 + (10-5)×10 = 350
+- Impossible, guess in 2 attempts: 500 + (2-2)×10 = 500
+
+**Run it:**
+```bash
+python3 projects/guess-the-number/guess_the_number.py
+```
+
+All tests passed. Want me to add anything else, like a menu to view scores separately or a sound effect on win/loss?

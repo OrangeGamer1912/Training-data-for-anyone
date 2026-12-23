@@ -1,0 +1,66 @@
+# training-data
+
+Open-source training data prepared from Wrought chat exports, plus synthetic
+reasoning samples. Everything here is intended for fine-tuning or evaluation
+of instruction-following models.
+
+## Layout
+
+```
+training-data/
+├── raw/        Original Wrought chat exports (JSON, untouched)
+├── datasets/   Cleaned, ready-to-use training data
+├── tools/      Python helpers used to inspect/validate the data
+└── exports/    (reserved for future exports before cleaning)
+```
+
+## datasets/
+
+| File | What it is |
+|---|---|
+| `synthetic-reasoning.jsonl` | 90 synthetic training rows, one JSON object per line. Schema: `id`, `domain`, `instruction`, `reasoning`, `response`. Domains: quantitative (16), debugging (18), concept (18), factual (19), planning (13), python (4), code (2). Verified: all rows parse, no duplicate IDs. |
+| `Wrought-TUI-CLEANED` | Transcript, 30 messages. Wrought TUI session. |
+| `VISUALS-CLEANED` | Transcript, 220 KB, 20 substantive messages. Widget/visual building session. |
+| `MUSIK-CLEANED` | Transcript, 30 messages. |
+| `PLATFORMER-CLEANED` | Transcript, 9 messages. |
+| `GUESS-NUMBER-CLEANED` | Transcript, 4 messages. |
+
+`Schedules.json` was deliberately excluded from datasets: auto-generated news
+digests with no user voice. It stays in raw/ for reference.
+
+## Cleaning convention (applied to all cleaned transcripts)
+
+- Markdown format with `## [user]` / `## [assistant]` sections and a header note
+  documenting source, redactions and removals.
+- Consistent entity redactions: `[HOST_1]`, `[PORT_1]`, `[ORG_1]`, etc.
+  The same tag always means the same entity.
+- Stub messages removed (Compacted, empty, "Compaction failed",
+  "[Thought N tokens]"); a probe check confirmed every substantive message
+  survived cleaning.
+- Quality bar: every assistant turn must stand as a clean instruction-following
+  exemplar (quality over quantity, per the LIMA finding).
+
+## Using synthetic-reasoning.jsonl
+
+```python
+import json
+with open("datasets/synthetic-reasoning.jsonl", encoding="utf-8") as f:
+    rows = [json.loads(line) for line in f]
+```
+
+Each row: `id` (unique, `<domain>-NNN`), `domain`, `instruction` (the prompt),
+`reasoning` (structured chain of thought), `response` (the final answer).
+For fine-tuning, train on `instruction` -> `reasoning` + `response`, or drop
+`reasoning` if the target model should answer directly.
+
+## tools/src/
+
+- `cand_*.py` - small candidate programs used as training examples and test
+  material (fizzbuzz, sieve, anagrams, csv, fib).
+- `test_all.py` - runs the candidates; use it to re-verify the embedded code.
+
+## Provenance
+
+Raw exports came from Wrought (https://srv2local.dpdns.org) chat sessions on the maintainer's machine.
+Synthetic rows were generated and QA'd (schema check, duplicate-ID check,
+embedded-code execution) in December 2026.
