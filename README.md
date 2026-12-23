@@ -61,6 +61,7 @@ For fine-tuning, train on `instruction` -> `reasoning` + `response`, or drop
 
 ## Provenance
 
-Raw exports came from Wrought (https://[HOST_1]) chat sessions on the maintainer's machine.
+Raw exports came from Wrought (https://[HOST_1]/wrought), running on
+SRV2 (https://[HOST_1]), chat sessions on the maintainer's machine.
 Synthetic rows were generated and QA'd (schema check, duplicate-ID check,
 embedded-code execution) in December 2026.
