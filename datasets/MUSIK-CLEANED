@@ -20,7 +20,7 @@ Do something random, man.
 
 Just pick one. Let's go with something fun and random. For example, the Wombat Cube Poop fact. Or, the first Mac sound "so sumi" thing is fun. Let's keep it short and conversational.
 
-Alright, here's one for you: Oxford University is older than the Aztec Empire. The university was teaching people by 1096, while the Aztec capital Tenochtitlan wasn't founded until around 1325. That's about 250 years of lectures before the Aztecs even had a city.
+Alright, here's one for you: Oxford University is older than the Aztec Empire. The university was teaching people by 1096, while the Aztec capital Tenochtitlan wasn't founded until around 1325. That's about 230 years of lectures before the Aztecs even had a city.
 
 Want another, or should we do something else entirely?
 
@@ -80,7 +80,7 @@ Here's a little visual since you asked for cool. These are real overlap facts th
   <text x="420" y="115" class="muted">Tenochtitlan: 1325</text>
 
   <!-- Nintendo vs WWL -->
-  <text x="20" y="155" font-size="13">Nintendo founded vs WWL ends</text>
+  <text x="20" y="155" font-size="13">Nintendo founded vs WWI ends</text>
   <line x1="200" y1="170" x2="540" y2="170" stroke="var(--w-accent)" stroke-width="8"/>
   <text x="200" y="190" class="muted">Nintendo: 1889 (playing cards)</text>
   <text x="540" y="190" class="muted" text-anchor="end">WWI ends: 1918</text>
@@ -173,7 +173,7 @@ Alright, let me actually try it. Here's an original little piece I just composed
         }
         grid.appendChild(d); return cells;
       }
-      var leadCells = row('lead', lead), bassCells = row('bass', bass);
+      var leadCells = row('lead', lead); row('bass', bass);
       var ctx=null, playing=false, timer=null;
       function freq(base, semi){ return base * Math.pow(2, semi/12); }
       function pluck(f, t, dur, vol){
@@ -189,7 +189,6 @@ Alright, let me actually try it. Here's an original little piece I just composed
         var t=ctx.currentTime;
         if(lead[step]!==null) pluck(freq(220,lead[step]), t, 0.35, 0.25);
         if(bass[step]!==null) pluck(freq(110,bass[step]), t, 0.5, 0.3);
-        leadCells.forEach(function(c,i){c.classList.toggle('on', i===step || (lead[i]!==null&&i===step));});
         highlight(step);
         step=(step+1)%steps;
       }
@@ -262,10 +261,10 @@ Here's track two. Totally different energy: bright, faster, with a little drum b
   <script>
     (function(){
       var ctx=null, playing=false, timer=null, step=0;
-      var steps=16, bpm=132, stepDur=60/bpm/2;
-      // lead: rolling arpeggio, C major with a turn through Am and F
+      var steps=32, bpm=132, stepDur=60/bpm/2;
+      // lead: rolling arpeggio, C major with a turn through Am, F and G
       var lead=[0,4,7,12, 7,4,0,4, 9,12,16,12, 9,7,4,2, 5,9,12,17, 12,9,5,9, 7,11,14,11, 7,4,2,0];
-      var bass=[0,null,null,null, 9,null,null,null, 5,null,null,null, 7,null,null,null, 5,null,null,null, 4,null,null,null, 2,null,null,null];
+      var bass=[0,null,null,null, 9,null,null,null, 5,null,null,null, 7,null,null,null];
       var kick=[1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,1,0];
       function fq(semi, base){ return (base||261.63) * Math.pow(2, semi/12); }
       function pluck(f,t,dur,vol){
@@ -286,22 +285,26 @@ Here's track two. Totally different energy: bright, faster, with a little drum b
         o.start(t); o.stop(t+0.22);
       }
       var cv=document.getElementById('vis2'), cx=cv.getContext('2d');
-      var style=getComputedStyle(document.documentElement);
+      var rootStyle=getComputedStyle(document.documentElement);
+      var accent=rootStyle.getPropertyValue('--w-accent').trim()||'#58a6ff';
+      var border=rootStyle.getPropertyValue('--w-border').trim()||'#30363d';
       function draw(s){
         cx.clearRect(0,0,600,60);
-        for(var i=0;i<32;i++){
+        for(var i=0;i<steps;i++){
           var v=lead[i]!==null? lead[i]/17 : 0;
           var h=Math.max(2, v*54);
-          cx.fillStyle= i===s? 'var(--w-accent)' : 'var(--w-border)';
-          cx.fillRect(i*(600/32)+2, 60-h, 600/32-4, h);
+          cx.fillStyle= i===s? accent : border;
+          cx.fillRect(i*(600/steps)+2, 60-h, 600/steps-4, h);
         }
       }
       function tick(){
-        var s = step % 32, t=ctx.currentTime;
+        var s = step % steps, t=ctx.currentTime;
         if(lead[s]!==null) pluck(fq(lead[s]), t, 0.22, 0.12);
-        var bstep = Math.floor(s/2);
-        if(bass[bstep]!==null) pluck(fq(bass[bstep],130.81), t, 0.4, 0.2);
-        if(kick[bstep]) thump(t);
+        if(s%2===0){
+          var bstep = s/2;
+          if(bass[bstep]!==null) pluck(fq(bass[bstep],130.81), t, 0.4, 0.2);
+          if(kick[bstep]) thump(t);
+        }
         draw(s);
         step++;
       }
@@ -342,11 +345,10 @@ Track three, and I'm going somewhere none of the others went: slow, dark, and ci
   <script>
     (function(){
       var ctx=null, playing=false, timer=null, step=0;
-      var steps=16, stepDur=0.5; // 60bpm quarters
+      var steps=32, stepDur=0.5; // 8th notes at 60 BPM
       // long slow melody, few notes, lots of space
       var lead=[0,null,null,null, 3,null,null,null, 7,null,5,null, 3,null,null,null,
                 -2,null,null,null, 0,null,null,null, 5,null,3,null, 0,null,null,null];
-      var pulse=[0,null,0,null, 0,null,0,null, 0,null,0,null, 0,null,0,null];
       function fq(semi){ return 146.83 * Math.pow(2, semi/12); } // D3 base
       function pluck(f,t,dur,vol){
         var o=ctx.createOscillator(), g=ctx.createGain();
@@ -378,9 +380,9 @@ Track three, and I'm going somewhere none of the others went: slow, dark, and ci
         droneNodes = g;
       }
       function tick(){
-        var s=step%16, t=ctx.currentTime;
+        var s=step%steps, t=ctx.currentTime;
         if(lead[s]!==null) pluck(fq(lead[s]), t, 1.8, 0.18);
-        if(pulse[s]!==null) thump(t);
+        if(s%2===0) thump(t);
         step++;
       }
       document.getElementById('pb3').onclick=function(){
@@ -429,7 +431,7 @@ Track four: chiptune. 8-bit, straight from a fake NES game. Two channels, lead a
       var bass=[0,null,0,null, -5,null,-5,null, -2,null,-2,null, -4,null,-4,null,
                 0,null,0,null, -5,null,-5,null, -2,null,-2,null, 3,null,3,null];
       function fq(semi,base){ return (base||329.63)*Math.pow(2,semi/12); } // E4 lead
-      function chip(f,t,dur,vol,duty){
+      function chip(f,t,dur,vol){
         var o=ctx.createOscillator(), g=ctx.createGain();
         o.type='square'; o.frequency.value=f;
         o.connect(g); g.connect(ctx.destination);
@@ -449,8 +451,8 @@ Track four: chiptune. 8-bit, straight from a fake NES game. Two channels, lead a
       }
       function tick(){
         var s=step%32, t=ctx.currentTime;
-        if(lead[s]!==null) chip(fq(lead[s]), t, stepDur*0.9, 0.1, true);
-        if(bass[s]!==null) chip(fq(bass[s],164.81), t, stepDur*0.9, 0.12, true);
+        if(lead[s]!==null) chip(fq(lead[s]), t, stepDur*0.9, 0.1);
+        if(bass[s]!==null) chip(fq(bass[s],164.81), t, stepDur*0.9, 0.12);
         if(s%4===0) noise(t);
         step++;
       }
@@ -499,7 +501,7 @@ We NEED an extended version of Boss Rush
 
 ## [assistant]
 
-Extended cut. Same E minor grit, but now it's a full song with a structure: intro, two different sections, a key change, and a fast final chase. 96 steps, roughly 30 seconds, and I'll show you which part of the song you're in.
+Extended cut. Same E minor grit, but now it's a full song with a structure: intro, two different sections, a key change, and a fast final chase. 96 steps, roughly 18 seconds, and I'll show you which part of the song you're in.
 
 ```widget
 <div style="font-family:var(--w-font);color:var(--w-text);padding:12px;max-width:640px">
@@ -512,14 +514,14 @@ Extended cut. Same E minor grit, but now it's a full song with a structure: intr
     (function(){
       var ctx=null, playing=false, timer=null, step=0;
       var steps=96, stepDur=60/160/2;
-      // SECTION A (0-31): the original riff, doubled
+      // SECTION A (0-31): the original riff
       var A=[0,0,7,0, 12,0,7,0, 3,3,10,3, 15,10,7,3, 0,0,7,0, 12,12,19,12, 10,10,15,10, 7,5,3,0];
       // SECTION B (32-63): slower melody, half-time feel, sparser
       var B=[0,null,null,7, null,null,10,null, 12,null,null,null, 15,null,null,12, 10,null,null,7, 5,null,null,null, 3,null,7,null, 10,null,null,null, 0,null,null,null];
-      // BRIDGE (64-79): the key change. same shape, but written from the new root
-      var C=[0,0,7,12, 15,null,12,7, 0,0,5,10, 14,null,10,5, 3,3,10,15, 19,null,15,10, 5,5,12,17, 14,10,5,0];
-      // CHASE (80-95): everything accelerates into the finale, stepwise run
-      var D=[0,2,3,5,7,10,12,15, 12,10,7,5,3,2,0,0, 7,7,10,10,12,12,15,15, 19,19,17,15,12,7,3,0];
+      // BRIDGE (64-79): the key change. new melody written from the G root
+      var C=[0,0,7,12, 15,null,12,7, 0,0,5,10, 14,null,10,5];
+      // CHASE (80-95): fast run into the finale
+      var D=[0,2,3,5,7,10,12,15, 12,10,7,5,3,2,0,0];
       function section(s){
         if(s<32) return 'Intro / Riff';
         if(s<64) return 'Section B (half-time)';
@@ -547,22 +549,28 @@ Extended cut. Same E minor grit, but now it's a full song with a structure: intr
         src.connect(g); g.connect(ctx.destination); src.start(t);
       }
       var cv=document.getElementById('viz5'), cx=cv.getContext('2d');
+      var rootStyle=getComputedStyle(document.documentElement);
+      var accent=rootStyle.getPropertyValue('--w-accent').trim()||'#58a6ff';
+      var border=rootStyle.getPropertyValue('--w-border').trim()||'#30363d';
       function draw(s){
         cx.clearRect(0,0,600,24);
-        cx.fillStyle='var(--w-border)';
+        cx.fillStyle=border;
         cx.fillRect(0,20,600,4);
-        cx.fillStyle='var(--w-accent)';
-        cx.fillRect(0,20,600*(s/steps),4);
+        cx.fillStyle=accent;
+        var progress = s < 0 ? 0 : (s + 1) / steps;
+        cx.fillRect(0,20,600*progress,4);
       }
       function tick(){
         var s=step%steps, t=ctx.currentTime;
         var pat = s<32? A : s<64? B : s<80? C : D;
         var note = pat[s % pat.length];
-        if(note!==null) chip(fq(note), t, stepDur*0.9, 0.1);
-        // bass: chug on quarters in A, drop out in B, big in chase
+        var isBridge = s>=64 && s<80;
+        var leadBase = isBridge? 392.00 : 329.63; // G4 in the bridge, E4 elsewhere
+        var bassBase = isBridge? 196.00 : 164.81; // G3 in the bridge, E3 elsewhere
+        if(note!==null) chip(fq(note, leadBase), t, stepDur*0.9, 0.1);
+        // bass: pulse on every other step, alternating the pattern's first and third notes (root when silent)
         if(s%2===0){
-          var broot = s<64? 0 : 3; // bridge bass starts on G
-          chip(fq(pat[s%4]!==null? pat[s%4]:0, 164.81), t, stepDur*0.9, 0.11);
+          chip(fq(pat[s%4]!==null? pat[s%4]:0, bassBase), t, stepDur*0.9, 0.11);
         }
         if(s%4===0) noise(t, 0.15, 0.1);
         if(s%16===0) noise(t, 0.25, 0.2); // downbeat crash
@@ -589,6 +597,6 @@ Extended cut. Same E minor grit, but now it's a full song with a structure: intr
 </div>
 ```
 
-Structure, if you listen for it: the original riff for 32 steps, then a slower half-time middle section, then the bridge where the harmony shifts under you, then a stepwise chase that runs back home. The bar at the bottom tracks where you are.
+Structure, if you listen for it: the original riff for 32 steps, then a slower half-time middle section, then the bridge where the harmony shifts under you, then a fast chase that runs back home. The bar at the bottom tracks where you are.
 
 One honest caveat: the bass line in this version is generated from the melody rather than written as its own voice, so it's tighter but simpler than the original's bass. If you want the bass to have real personality back, say so and I'll write it properly.
