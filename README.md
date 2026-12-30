@@ -8,7 +8,7 @@ of instruction-following models.
 
 ```
 training-data/
-├── raw/        Original Wrought chat exports (JSON, untouched)
+├── raw/        Original Wrought chat exports (JSON, private names removed)
 ├── datasets/   Cleaned, ready-to-use training data
 ├── tools/      Python helpers used to inspect/validate the data
 └── exports/    (reserved for future exports before cleaning)
