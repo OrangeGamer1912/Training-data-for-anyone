@@ -24,6 +24,7 @@ training-data/
 | `MUSIK-CLEANED` | Transcript, 30 messages. |
 | `PLATFORMER-CLEANED` | Transcript, 9 messages. |
 | `GUESS-NUMBER-CLEANED` | Transcript, 4 messages. |
+| `food-cooking-chat.jsonl` | 40 synthetic food/cooking conversations, one JSON object per line. Schema: `messages` (user/assistant turns). Quotas enforced by `tools/src/check_chat.py`: ≥13 multi-turn, ≥4 three-turn, ≥4 cat mentions, ≥6 unknown admissions, ≥2 harm requests declined. |
 
 `Schedules.json` was deliberately excluded from datasets: auto-generated news
 digests with no user voice. It stays in raw/ for reference.
@@ -58,6 +59,9 @@ For fine-tuning, train on `instruction` -> `reasoning` + `response`, or drop
 - `cand_*.py` - small candidate programs used as training examples and test
   material (fizzbuzz, sieve, anagrams, csv, fib).
 - `test_all.py` - runs the candidates; use it to re-verify the embedded code.
+- `check_chat.py` - validates `datasets/food-cooking-chat.jsonl` against the chat quotas
+  (40 rows, multi-turn counts, cats, unknown admissions, harm requests, reply length and
+  openers). Run it from the repo root: `python3 tools/src/check_chat.py`.
 
 ## Provenance
 
